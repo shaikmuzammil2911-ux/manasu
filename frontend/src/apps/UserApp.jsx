@@ -624,7 +624,7 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
                     cursor: 'pointer'
                   }}
                 >
-                  <option value="All">🌐 Select Language (All: Telugu, Hindi, English, Tamil, Kannada...)</option>
+                  <option value="All">All Languages</option>
                   {SUPPORTED_LANGUAGES.map((lang) => (
                     <option key={lang} value={lang}>
                       {lang}
@@ -652,94 +652,11 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
               )}
             </div>
 
-            {/* Related Language Section (opens when a language is clicked/selected) */}
-            {selectedLanguage !== 'All' && (
-              <div
-                className="screen-animate"
-                style={{
-                  background: 'rgba(255, 255, 255, 0.14)',
-                  border: '1.5px solid rgba(255, 195, 61, 0.65)',
-                  borderRadius: 18,
-                  padding: 12,
-                  marginBottom: 14
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-                  <div>
-                    <div style={{ fontSize: 14.5, fontWeight: 800, color: '#FFC33D' }}>
-                      {selectedLanguage} Language Section
-                    </div>
-                    <div style={{ fontSize: 11, color: '#E0EAFF' }}>
-                      {visibleHosts.length} {selectedLanguage}-speaking host{visibleHosts.length === 1 ? '' : 's'} available
-                    </div>
-                  </div>
-                  <span className="badge badge-gold">{selectedLanguage}</span>
-                </div>
-
-                {visibleHosts.length === 0 ? (
-                  <div style={{ background: 'rgba(255,255,255,0.92)', color: '#071B66', borderRadius: 12, padding: 12, fontSize: 12.5, fontWeight: 700, textAlign: 'center' }}>
-                    No hosts currently online for {selectedLanguage}.
-                  </div>
-                ) : (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    {visibleHosts.map((host) => (
-                      <div
-                        key={`lang-${host.id}`}
-                        onClick={() => {
-                          setSelectedHost(host);
-                          setScreen('hostProfile');
-                        }}
-                        style={{
-                          background: '#FFFFFF',
-                          borderRadius: 14,
-                          padding: '8px 10px',
-                          color: '#071B66',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          gap: 8,
-                          cursor: 'pointer'
-                        }}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                          <img src={host.avatar} alt={host.name} style={{ width: 42, height: 42, borderRadius: '50%', objectFit: 'cover', border: '2px solid #0755D9' }} />
-                          <div>
-                            <div style={{ fontWeight: 800, fontSize: 13.5 }}>{host.name}</div>
-                            <div style={{ fontSize: 10.5, color: '#5C6B9C', fontWeight: 600 }}>
-                              {host.languages.join(' • ')}
-                            </div>
-                          </div>
-                        </div>
-                        <div style={{ display: 'flex', gap: 5 }}>
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              startCall(host, 'audio');
-                            }}
-                            style={{ border: '1px solid #D5E0FA', background: '#F1F5FF', color: '#071B66', borderRadius: 999, padding: '6px 9px', fontSize: 10.5, fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 3 }}
-                          >
-                            <Phone size={11} /> ₹{rates.audioRatePerMin}
-                          </button>
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              startCall(host, 'video');
-                            }}
-                            style={{ border: 'none', background: 'linear-gradient(135deg, #FFC33D 0%, #F59E0B 100%)', color: '#071B66', borderRadius: 999, padding: '6px 9px', fontSize: 10.5, fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 3 }}
-                          >
-                            <Video size={11} /> ₹{rates.videoRatePerMin}
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* People Online (3-column horizontal cards matching image copy 5.png) */}
+            {/* People Online (filtered by selected language) */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-              <h3 style={{ margin: 0, fontSize: 16.5, fontWeight: 800 }}>People Online</h3>
+              <h3 style={{ margin: 0, fontSize: 16.5, fontWeight: 800 }}>
+                {selectedLanguage === 'All' ? 'People Online' : `${selectedLanguage} Profiles (${visibleHosts.length})`}
+              </h3>
               <button
                 onClick={() => setScreen('videoRanks')}
                 style={{ background: 'none', border: 'none', color: '#E0EAFF', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}
@@ -749,7 +666,7 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
             </div>
 
             <div className="screen-animate" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginBottom: 14 }}>
-              {visibleHosts.slice(0, 3).map((host) => (
+              {(selectedLanguage === 'All' ? visibleHosts.slice(0, 3) : visibleHosts).map((host) => (
                 <div
                   key={host.id}
                   className="manasu-card-hover"
