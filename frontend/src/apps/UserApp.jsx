@@ -39,6 +39,11 @@ import {
 } from 'lucide-react';
 import { ManasuHeartEmblem, ManasuWordmark } from '../components/ManasuLogo';
 import { AntiGravityFloat, InteractiveCard, ScreenReveal } from '../components/MotionPrimitives';
+import ManasuStyledScreen from '../components/screens/ManasuStyledScreen';
+import ManasuHomeScreen from '../components/screens/ManasuHomeScreen';
+import VideoRanksScreen from '../components/screens/VideoRanksScreen';
+import VoiceCallScreen from '../components/screens/VoiceCallScreen';
+import LiveVideoCallScreen from '../components/screens/LiveVideoCallScreen';
 import { POPULAR_ROOMS, SUPPORTED_LANGUAGES, VIDEO_RANKS_DATA } from '../data/mockData';
 
 export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportUser }) {
@@ -294,69 +299,13 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
 
       {/* 3. AUTH / LOGIN SCREEN */}
       {screen === 'auth' && (
-        <div
-          style={{
-            flex: 1,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '32px 22px 28px'
-          }}
-        >
-          <ScreenReveal style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: 8 }}>
-            <ManasuHeartEmblem size={110} />
-            <div style={{ marginTop: 6 }}>
-              <ManasuWordmark size={34} showTagline />
-            </div>
-          </ScreenReveal>
-
-          <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <button className="btn-silver" onClick={() => setScreen('profileSetup')}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <span style={{ width: 26, height: 26, borderRadius: '50%', background: '#F1F5FF', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, color: '#EA4335' }}>G</span>
-                Continue with Google
-              </span>
-              <ChevronRight size={18} />
-            </button>
-
-            <button className="btn-silver" onClick={() => setScreen('profileSetup')}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <span style={{ width: 26, height: 26, borderRadius: '50%', background: '#1877F2', color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>f</span>
-                Continue with Facebook
-              </span>
-              <ChevronRight size={18} />
-            </button>
-
-            <button className="btn-silver" onClick={() => setScreen('otp')}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <span style={{ width: 26, height: 26, borderRadius: '50%', background: '#E0EAFF', color: '#071B66', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Phone size={15} />
-                </span>
-                Continue with Phone
-              </span>
-              <ChevronRight size={18} />
-            </button>
-
-            <button className="btn-gold" style={{ marginTop: 4 }} onClick={() => setScreen('otp')}>
-              <User size={18} />
-              <span>Sign Up with Email</span>
-            </button>
-          </div>
-
-          <div style={{ textAlign: 'center', fontSize: 13.5, color: '#E2E8F0' }}>
-            Already have an account?{' '}
-            <button
-              onClick={() => setScreen('otp')}
-              style={{ background: 'none', border: 'none', color: '#FFC33D', fontWeight: 700, cursor: 'pointer', fontSize: 13.5 }}
-            >
-              Login
-            </button>
-            <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.68)', marginTop: 8 }}>
-              By continuing you agree to Manasu Terms & Privacy Policy
-            </div>
-          </div>
-        </div>
+        <ManasuStyledScreen
+          onGoogleClick={() => setScreen('profileSetup')}
+          onFacebookClick={() => setScreen('profileSetup')}
+          onPhoneClick={() => setScreen('otp')}
+          onEmailClick={() => setScreen('otp')}
+          onFooterActionClick={() => setScreen('otp')}
+        />
       )}
 
       {/* 4. MOBILE OTP VERIFICATION SCREEN */}
@@ -515,340 +464,20 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
 
       {/* 6. HOME / DISCOVER SCREEN */}
       {screen === 'home' && (
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', paddingBottom: 8 }}>
-          {/* Header */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 16px 8px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <ManasuHeartEmblem size={36} />
-              <span style={{ fontFamily: "'Outfit', sans-serif", fontSize: 22, fontWeight: 800 }}>
-                Manasu <span style={{ color: '#F42BBE' }}>♥</span>
-              </span>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <button
-                onClick={() => setScreen('wallet')}
-                style={{
-                  background: 'rgba(255,255,255,0.16)',
-                  border: '1px solid rgba(255,195,61,0.6)',
-                  color: '#FFC33D',
-                  borderRadius: 999,
-                  padding: '5px 10px',
-                  fontSize: 12,
-                  fontWeight: 800,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 5,
-                  cursor: 'pointer'
-                }}
-              >
-                <Wallet size={14} /> ₹{walletBalance}
-              </button>
-              <button
-                onClick={() => setScreen('history')}
-                style={{ position: 'relative', background: 'none', border: 'none', color: '#fff', cursor: 'pointer' }}
-              >
-                <Bell size={21} />
-                <span style={{ position: 'absolute', top: -4, right: -4, background: '#F43F5E', color: '#fff', fontSize: 10, fontWeight: 800, width: 16, height: 16, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>3</span>
-              </button>
-              <button
-                onClick={() => setScreen('settings')}
-                style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer' }}
-              >
-                <Settings size={21} />
-              </button>
-            </div>
-          </div>
-
-          <div style={{ padding: '0 14px', flex: 1, overflowY: 'auto' }}>
-            {/* Pill Tagline */}
-            <div
-              style={{
-                background: 'linear-gradient(90deg, #FFFFFF 0%, #FFE6F7 100%)',
-                color: '#071B66',
-                borderRadius: 999,
-                padding: '9px 14px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 8,
-                fontWeight: 800,
-                fontSize: 13.5,
-                boxShadow: '0 6px 18px rgba(7,27,102,0.28)',
-                marginBottom: 12
-              }}
-            >
-              <span style={{ color: '#F42BBE' }}>♥</span>
-              <span>Connect. Chat. Make Friends</span>
-              <span style={{ color: '#F42BBE' }}>♥</span>
-            </div>
-
-            {/* Search bar */}
-            <div style={{ position: 'relative', marginBottom: 8 }}>
-              <Search size={15} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: '#5C6B9C' }} />
-              <input
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search hosts or languages (Telugu, Hindi, English)..."
-                style={{
-                  width: '100%',
-                  padding: '9px 12px 9px 34px',
-                  borderRadius: 999,
-                  border: 'none',
-                  background: 'rgba(255,255,255,0.92)',
-                  color: '#071B66',
-                  fontSize: 12.5,
-                  fontWeight: 600
-                }}
-              />
-            </div>
-
-            {/* Language Selection Dropdown below Search Box */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-              <div style={{ position: 'relative', flex: 1 }}>
-                <Globe size={14} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: '#0755D9', pointerEvents: 'none' }} />
-                <select
-                  value={selectedLanguage}
-                  onChange={(e) => setSelectedLanguage(e.target.value)}
-                  aria-label="Select Language"
-                  style={{
-                    width: '100%',
-                    padding: '8px 14px 8px 34px',
-                    borderRadius: 999,
-                    border: '1.5px solid rgba(255, 195, 61, 0.75)',
-                    background: 'rgba(255, 255, 255, 0.96)',
-                    color: '#071B66',
-                    fontSize: 12.5,
-                    fontWeight: 800,
-                    cursor: 'pointer'
-                  }}
-                >
-                  <option value="All">All Languages</option>
-                  {SUPPORTED_LANGUAGES.map((lang) => (
-                    <option key={lang} value={lang}>
-                      {lang}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              {selectedLanguage !== 'All' && (
-                <button
-                  onClick={() => setSelectedLanguage('All')}
-                  style={{
-                    border: '1px solid rgba(255,255,255,0.35)',
-                    background: 'rgba(255,255,255,0.16)',
-                    color: '#FFFFFF',
-                    borderRadius: 999,
-                    padding: '7px 12px',
-                    fontSize: 11.5,
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    whiteSpace: 'nowrap'
-                  }}
-                >
-                  Reset
-                </button>
-              )}
-            </div>
-
-            {/* People Online (filtered by selected language) */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-              <h3 style={{ margin: 0, fontSize: 16.5, fontWeight: 800 }}>
-                {selectedLanguage === 'All' ? 'People Online' : `${selectedLanguage} Profiles (${visibleHosts.length})`}
-              </h3>
-              <button
-                onClick={() => setScreen('videoRanks')}
-                style={{ background: 'none', border: 'none', color: '#E0EAFF', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}
-              >
-                See All →
-              </button>
-            </div>
-
-            <div className="screen-animate" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginBottom: 14 }}>
-              {(selectedLanguage === 'All' ? visibleHosts.slice(0, 3) : visibleHosts).map((host) => (
-                <InteractiveCard
-                  key={host.id}
-                  onClick={() => {
-                    setSelectedHost(host);
-                    setScreen('hostProfile');
-                  }}
-                  style={{
-                    background: '#FFFFFF',
-                    borderRadius: 16,
-                    padding: 6,
-                    color: '#071B66',
-                    cursor: 'pointer',
-                    boxShadow: '0 8px 20px rgba(7,27,102,0.32)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 4
-                  }}
-                >
-                  <div style={{ position: 'relative', borderRadius: 12, overflow: 'hidden', height: 92 }}>
-                    <img src={host.avatar} alt={host.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                    <span
-                      style={{
-                        position: 'absolute',
-                        top: 6,
-                        right: 6,
-                        width: 10,
-                        height: 10,
-                        borderRadius: '50%',
-                        background: host.onlineStatus === 'online' ? '#16C765' : '#F59E0B',
-                        border: '2px solid #fff'
-                      }}
-                    />
-                  </div>
-                  <div style={{ fontWeight: 800, fontSize: 13, textAlign: 'center', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                    {host.name}
-                  </div>
-                  <div style={{ fontSize: 10, color: '#5C6B9C', fontWeight: 600, textAlign: 'center' }}>
-                    <span style={{ color: '#F42BBE' }}>📍</span> {host.distance}
-                  </div>
-                  <div style={{ fontSize: 9.5, color: '#0755D9', fontWeight: 700, textAlign: 'center' }}>
-                    ₹{rates.audioRatePerMin}/m • ₹{rates.videoRatePerMin}/m
-                  </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4, marginTop: 2 }}>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        startCall(host, 'audio');
-                      }}
-                      style={{ border: '1px solid #D5E0FA', background: '#F1F5FF', color: '#071B66', borderRadius: 999, padding: '5px 2px', fontSize: 10, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 3, cursor: 'pointer' }}
-                    >
-                      <Phone size={10} /> Call
-                    </button>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        startCall(host, 'video');
-                      }}
-                      style={{ border: 'none', background: 'linear-gradient(135deg, #FFC33D 0%, #F59E0B 100%)', color: '#071B66', borderRadius: 999, padding: '5px 2px', fontSize: 10, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 3, cursor: 'pointer' }}
-                    >
-                      <Video size={10} /> Video
-                    </button>
-                  </div>
-                </InteractiveCard>
-              ))}
-            </div>
-
-            {/* Popular Rooms */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-              <h3 style={{ margin: 0, fontSize: 16.5, fontWeight: 800 }}>Popular Rooms</h3>
-              <button
-                onClick={() => setScreen('videoRanks')}
-                style={{ background: 'none', border: 'none', color: '#E0EAFF', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}
-              >
-                See All →
-              </button>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10, marginBottom: 14 }}>
-              {POPULAR_ROOMS.map((room) => (
-                <div
-                  key={room.id}
-                  onClick={() => setScreen('videoRanks')}
-                  style={{
-                    position: 'relative',
-                    borderRadius: 16,
-                    overflow: 'hidden',
-                    height: 112,
-                    cursor: 'pointer',
-                    border: '1.5px solid rgba(255,255,255,0.3)'
-                  }}
-                >
-                  <img src={room.image} alt={room.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                  <div
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      background: 'linear-gradient(180deg, rgba(7,27,102,0.15) 0%, rgba(7,27,102,0.86) 100%)',
-                      padding: 10,
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'flex-end'
-                    }}
-                  >
-                    <div style={{ fontWeight: 800, fontSize: 13.5 }}>{room.title}</div>
-                    <div style={{ fontSize: 11, color: '#DCE6FF' }}>👥 {room.onlineCount}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Bottom Nav + Refer Page */}
-          <div style={{ padding: '6px 12px 10px' }}>
-            <div
-              style={{
-                background: '#FFFFFF',
-                borderRadius: 24,
-                padding: '8px 10px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-around',
-                color: '#5C6B9C',
-                boxShadow: '0 10px 26px rgba(7,27,102,0.45)'
-              }}
-            >
-              <button onClick={() => setScreen('home')} style={{ background: 'none', border: 'none', color: '#F42BBE', display: 'flex', flexDirection: 'column', alignItems: 'center', fontSize: 10.5, fontWeight: 800, cursor: 'pointer' }}>
-                <Home size={19} /> Home
-              </button>
-              <button onClick={() => setScreen('videoRanks')} style={{ background: 'none', border: 'none', color: '#5C6B9C', display: 'flex', flexDirection: 'column', alignItems: 'center', fontSize: 10.5, fontWeight: 700, cursor: 'pointer' }}>
-                <Compass size={19} /> Explore
-              </button>
-              <button
-                onClick={() => setScreen('wallet')}
-                style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: '50%',
-                  border: '3px solid #fff',
-                  marginTop: -22,
-                  background: 'linear-gradient(135deg, #0755D9 0%, #6B22C8 100%)',
-                  color: '#fff',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 6px 16px rgba(7,85,217,0.5)',
-                  cursor: 'pointer'
-                }}
-              >
-                <Plus size={22} />
-              </button>
-              <button onClick={() => setScreen('history')} style={{ background: 'none', border: 'none', color: '#5C6B9C', display: 'flex', flexDirection: 'column', alignItems: 'center', fontSize: 10.5, fontWeight: 700, cursor: 'pointer', position: 'relative' }}>
-                <span style={{ position: 'relative', display: 'inline-flex' }}>
-                  <Heart size={19} />
-                  <span style={{ position: 'absolute', top: -5, right: -7, background: '#F43F5E', color: '#fff', fontSize: 9, fontWeight: 800, width: 15, height: 15, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>5</span>
-                </span>
-                Activity
-              </button>
-              <button onClick={() => setScreen('settings')} style={{ background: 'none', border: 'none', color: '#5C6B9C', display: 'flex', flexDirection: 'column', alignItems: 'center', fontSize: 10.5, fontWeight: 700, cursor: 'pointer' }}>
-                <User size={19} /> Profile
-              </button>
-            </div>
-
-            <div style={{ display: 'flex', justifyContent: 'center', marginTop: 8 }}>
-              <button
-                onClick={() => setScreen('refer')}
-                style={{
-                  background: 'linear-gradient(135deg, #0A1D66 0%, #1F1261 100%)',
-                  border: '1.5px solid #FFC33D',
-                  color: '#FFC33D',
-                  borderRadius: 999,
-                  padding: '6px 20px',
-                  fontSize: 12.5,
-                  fontWeight: 800,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  cursor: 'pointer'
-                }}
-              >
-                <Crown size={14} /> Refer Page
-              </button>
-            </div>
-          </div>
-        </div>
+        <ManasuHomeScreen
+          hosts={visibleHosts}
+          rates={rates}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          selectedLanguage={selectedLanguage}
+          onLanguageChange={setSelectedLanguage}
+          onSelectHost={(host) => {
+            setSelectedHost(host);
+            setScreen('hostProfile');
+          }}
+          onStartCall={startCall}
+          onNavigate={(target) => setScreen(target)}
+        />
       )}
 
       {/* 7. HOST PROFILE SCREEN */}
@@ -908,254 +537,48 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
 
       {/* 8. AUDIO CALL SCREEN (image copy 7.png) */}
       {screen === 'audioCall' && selectedHost && (
-        <div
-          style={{
-            flex: 1,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '22px 22px 34px',
-            background: 'radial-gradient(circle at 50% 35%, rgba(244,43,190,0.32) 0%, #10084A 65%, #071B66 100%)'
+        <VoiceCallScreen
+          callerName={selectedHost.name}
+          callerAvatar={selectedHost.avatar}
+          seconds={callSeconds}
+          ratePerMin={rates.audioRatePerMin}
+          onBack={endCall}
+          onSwitchToVideo={() => {
+            setActiveCallType('video');
+            setScreen('videoCall');
+            showToast(`Switched to Video Call (₹${rates.videoRatePerMin}/m)`);
           }}
-        >
-          <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <button
-              onClick={endCall}
-              style={{ width: 38, height: 38, borderRadius: '50%', background: 'rgba(255,255,255,0.12)', border: 'none', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
-            >
-              <ArrowLeft size={20} />
-            </button>
-            <span style={{ fontSize: 12, fontWeight: 700, background: 'rgba(255,195,61,0.18)', border: '1px solid #FFC33D', color: '#FFC33D', padding: '4px 12px', borderRadius: 999 }}>
-              ₹{rates.audioRatePerMin}/min • Est. ₹{Math.max(1, Math.ceil(callSeconds / 60)) * rates.audioRatePerMin}
-            </span>
-          </div>
-
-          <div className="screen-animate" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative' }}>
-            <Crown size={36} color="#FFC33D" fill="#FFC33D" style={{ marginBottom: -10, zIndex: 2 }} />
-            <div className="avatar-glow-ring" style={{ position: 'relative', width: 146, height: 146, borderRadius: '50%', padding: 5, background: 'linear-gradient(135deg, #FFC33D 0%, #F42BBE 100%)' }}>
-              <img src={selectedHost.avatar} alt={selectedHost.name} style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
-            </div>
-            <h2 style={{ margin: '18px 0 6px', fontSize: 30, fontWeight: 800, color: '#FFC33D' }}>{selectedHost.name}</h2>
-            <div style={{ fontSize: 16, fontWeight: 700, color: '#FFFFFF', letterSpacing: 1 }}>
-              🕒 {formatTimer(callSeconds)}
-            </div>
-          </div>
-
-          {/* Animated Pink/Purple Audio Waveform */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5, height: 54 }}>
-            {[0.4, 0.7, 0.5, 0.9, 1, 0.75, 0.95, 0.6, 0.85, 0.45, 0.7, 0.4].map((h, idx) => (
-              <span
-                key={idx}
-                style={{
-                  width: 4,
-                  height: `${h * 46}px`,
-                  borderRadius: 99,
-                  background: 'linear-gradient(180deg, #F42BBE 0%, #A855F7 100%)',
-                  animation: `waveBar ${0.7 + (idx % 4) * 0.2}s ease-in-out infinite`
-                }}
-              />
-            ))}
-          </div>
-
-          <div style={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8, alignItems: 'center' }}>
-            <button
-              onClick={() => setIsMuted(!isMuted)}
-              style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 7, background: 'none', border: 'none', color: '#fff', cursor: 'pointer' }}
-            >
-              <span style={{ width: 54, height: 54, borderRadius: '50%', background: isMuted ? '#F42BBE' : 'rgba(255,255,255,0.14)', border: '1.5px solid rgba(255,255,255,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                {isMuted ? <MicOff size={22} /> : <Mic size={22} />}
-              </span>
-              <span style={{ fontSize: 12, fontWeight: 700 }}>Mute</span>
-            </button>
-
-            <button
-              onClick={() => setIsSpeaker(!isSpeaker)}
-              style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 7, background: 'none', border: 'none', color: '#fff', cursor: 'pointer' }}
-            >
-              <span style={{ width: 54, height: 54, borderRadius: '50%', background: isSpeaker ? 'rgba(7,85,217,0.65)' : 'rgba(255,255,255,0.14)', border: '1.5px solid rgba(255,255,255,0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Volume2 size={22} />
-              </span>
-              <span style={{ fontSize: 12, fontWeight: 700 }}>Speaker</span>
-            </button>
-
-            <button
-              onClick={() => {
-                setActiveCallType('video');
-                setScreen('videoCall');
-                showToast(`Switched to Video Call (₹${rates.videoRatePerMin}/m)`);
-              }}
-              style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 7, background: 'none', border: 'none', color: '#FFC33D', cursor: 'pointer' }}
-            >
-              <span style={{ width: 54, height: 54, borderRadius: '50%', background: 'linear-gradient(135deg, #6B22C8 0%, #0755D9 100%)', border: '1.5px solid #FFC33D', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 14px rgba(255,195,61,0.35)' }}>
-                <Video size={22} color="#FFC33D" />
-              </span>
-              <span style={{ fontSize: 12, fontWeight: 800 }}>Video</span>
-            </button>
-
-            <button
-              onClick={endCall}
-              style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 7, background: 'none', border: 'none', color: '#FF6B8B', cursor: 'pointer' }}
-            >
-              <span style={{ width: 56, height: 56, borderRadius: '50%', background: '#F43F5E', border: '2px solid #fff', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 24px rgba(244,63,94,0.55)' }}>
-                <PhoneOff size={24} color="#fff" />
-              </span>
-              <span style={{ fontSize: 12, fontWeight: 800 }}>End</span>
-            </button>
-          </div>
-        </div>
+          onEndCall={endCall}
+        />
       )}
 
       {/* 9. VIDEO CALL SCREEN (image copy 10.png) */}
       {screen === 'videoCall' && selectedHost && (
-        <div style={{ flex: 1, position: 'relative', overflow: 'hidden', background: '#071B66' }}>
-          <img
-            src={selectedHost.avatar}
-            alt={selectedHost.name}
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-          />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 30%, rgba(0,0,0,0.65) 100%)' }} />
-
-          {/* Top Bar */}
-          <div style={{ position: 'absolute', top: 16, left: 16, right: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <button
-                onClick={endCall}
-                style={{ width: 40, height: 40, borderRadius: '50%', background: 'rgba(0,0,0,0.45)', border: 'none', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
-              >
-                <ArrowLeft size={20} />
-              </button>
-              <div style={{ background: 'rgba(7,27,102,0.8)', padding: '5px 12px', borderRadius: 999, fontSize: 12, fontWeight: 700 }}>
-                {formatTimer(callSeconds)} • ₹{rates.videoRatePerMin}/m
-              </div>
-            </div>
-
-            {/* Caller PiP */}
-            <div style={{ width: 92, height: 124, borderRadius: 16, overflow: 'hidden', border: '2px solid #FFFFFF', boxShadow: '0 8px 24px rgba(0,0,0,0.45)' }}>
-              <img
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
-                alt="You"
-                style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: isCamOn ? 1 : 0.25 }}
-              />
-            </div>
-          </div>
-
-          {/* Bottom Video Controls */}
-          <div style={{ position: 'absolute', bottom: 26, left: 18, right: 18, display: 'flex', justifyContent: 'space-around', alignItems: 'center' }}>
-            <button
-              onClick={() => setIsMuted(!isMuted)}
-              style={{ width: 54, height: 54, borderRadius: '50%', background: isMuted ? '#F42BBE' : 'rgba(20,14,48,0.7)', border: '1.5px solid rgba(255,255,255,0.4)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
-            >
-              {isMuted ? <MicOff size={22} /> : <Mic size={22} />}
-            </button>
-            <button
-              onClick={() => setIsCamOn(!isCamOn)}
-              style={{ width: 54, height: 54, borderRadius: '50%', background: !isCamOn ? '#F42BBE' : 'rgba(20,14,48,0.7)', border: '1.5px solid rgba(255,255,255,0.4)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
-            >
-              <Camera size={22} />
-            </button>
-            <button
-              onClick={endCall}
-              style={{ width: 62, height: 62, borderRadius: '50%', background: '#F43F5E', border: '2px solid #fff', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 8px 24px rgba(244,63,94,0.6)' }}
-            >
-              <PhoneOff size={25} />
-            </button>
-            <button
-              onClick={() => showToast('No call recording by default (Manasu Safety Policy)')}
-              style={{ width: 54, height: 54, borderRadius: '50%', background: 'rgba(20,14,48,0.7)', border: '1.5px solid rgba(255,255,255,0.4)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
-            >
-              <MoreHorizontal size={22} />
-            </button>
-          </div>
-        </div>
+        <LiveVideoCallScreen
+          remotePosterImage={selectedHost.avatar}
+          remoteName={selectedHost.name}
+          onBack={endCall}
+          onEndCall={endCall}
+          onMoreAction={(action) => {
+            if (action === 'report') {
+              onReportUser(selectedHost.name);
+              showToast(`Reported ${selectedHost.name} to Moderation Team`);
+            }
+          }}
+        />
       )}
 
-      {/* 10. EXPLORE / VIDEO RANKS SCREEN (image copy 6.png — Most Views & Most Calls + Join) */}
+      {/* 10. EXPLORE / VIDEO RANKS SCREEN (image copy 6.png) */}
       {screen === 'videoRanks' && (
-        <div className="screen-animate" style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '16px 16px 24px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-            <button
-              onClick={() => setScreen('home')}
-              style={{ width: 36, height: 36, borderRadius: '50%', background: 'rgba(255,255,255,0.16)', border: 'none', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
-            >
-              <ArrowLeft size={18} />
-            </button>
-            <Trophy size={26} color="#FFC33D" />
-          </div>
-
-          <div style={{ textAlign: 'center', marginBottom: 14 }}>
-            <Crown size={30} color="#FFC33D" fill="#FFC33D" />
-            <h2 style={{ margin: '4px 0', fontSize: 28, fontWeight: 800, color: '#FFC33D' }}>Video Ranks</h2>
-            <div style={{ fontSize: 12.5, color: '#E0EAFF' }}>Most Views • Most Calls • Top Creators</div>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, background: 'rgba(7,27,102,0.55)', padding: 5, borderRadius: 999, marginBottom: 14 }}>
-            {['Popular', 'Most Views', 'Most Calls'].map((t) => (
-              <button
-                key={t}
-                onClick={() => setRankTab(t)}
-                style={{
-                  border: 'none',
-                  borderRadius: 999,
-                  padding: '8px 6px',
-                  fontSize: 12,
-                  fontWeight: 800,
-                  cursor: 'pointer',
-                  background: rankTab === t ? 'linear-gradient(135deg, #FFC33D 0%, #F59E0B 100%)' : 'transparent',
-                  color: rankTab === t ? '#071B66' : '#FFFFFF'
-                }}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
-
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 10, overflowY: 'auto' }}>
-            {[...VIDEO_RANKS_DATA]
-              .sort((a, b) => {
-                if (rankTab === 'Most Calls') return b.callsNum - a.callsNum;
-                return b.viewsNum - a.viewsNum;
-              })
-              .map((item, idx) => (
-                <InteractiveCard
-                  key={item.name}
-                  onClick={() => {
-                    setSelectedHost(hosts[idx % hosts.length]);
-                    setScreen('hostProfile');
-                  }}
-                  style={{
-                    background: 'linear-gradient(90deg, #FFFFFF 0%, #F3E8FF 100%)',
-                    borderRadius: 20,
-                    padding: '10px 14px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    color: '#071B66',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <div style={{ width: 34, height: 34, borderRadius: '50%', background: idx === 0 ? '#FFC33D' : idx === 1 ? '#CBD5E1' : idx === 2 ? '#D97706' : '#6B22C8', color: idx === 3 ? '#fff' : '#071B66', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      {idx + 1}
-                    </div>
-                    <img src={item.avatar} alt={item.name} style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', border: '2px solid #6B22C8', flexShrink: 0 }} />
-                    <div>
-                      <div style={{ fontWeight: 800, fontSize: 15 }}>{item.name}</div>
-                      <div style={{ fontSize: 12, color: '#5C6B9C', fontWeight: 700, marginTop: 2 }}>
-                        {item.views} • {item.calls}
-                      </div>
-                    </div>
-                  </div>
-                </InteractiveCard>
-              ))}
-          </div>
-
-          <button className="btn-gold" style={{ marginTop: 14 }} onClick={() => showToast('Room creation request sent!')}>
-            <Video size={18} />
-            <span>Create Room</span>
-            <ChevronRight size={18} />
-          </button>
-        </div>
+        <VideoRanksScreen
+          hosts={hosts}
+          onBack={() => setScreen('home')}
+          onSelectHost={(host) => {
+            setSelectedHost(host);
+            setScreen('hostProfile');
+          }}
+          onCreateRoom={() => showToast('Room creation request sent!')}
+        />
       )}
 
       {/* 11. WALLET & GO PREMIUM SCREEN (image copy 9.png) */}
