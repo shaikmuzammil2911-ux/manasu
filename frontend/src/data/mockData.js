@@ -95,6 +95,9 @@ export const VIDEO_RANKS_DATA = [
     rank: 1,
     name: 'Riya.Official Queen',
     views: '2.8M Views',
+    viewsNum: 2800000,
+    calls: '1,420 Calls',
+    callsNum: 1420,
     followers: '842K Followers',
     category: 'Popular',
     avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80'
@@ -103,24 +106,33 @@ export const VIDEO_RANKS_DATA = [
     rank: 2,
     name: 'Neha Tiwari',
     views: '2.1M Views',
+    viewsNum: 2100000,
+    calls: '1,180 Calls',
+    callsNum: 1180,
     followers: '620K Followers',
-    category: 'Trending',
+    category: 'Most Views',
     avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80'
   },
   {
     rank: 3,
     name: 'Calli Rehan',
     views: '1.9M Views',
+    viewsNum: 1900000,
+    calls: '1,590 Calls',
+    callsNum: 1590,
     followers: '508K Followers',
-    category: 'Popular',
+    category: 'Most Calls',
     avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80'
   },
   {
     rank: 4,
     name: 'Love & Life',
     views: '1.7M Views',
+    viewsNum: 1700000,
+    calls: '840 Calls',
+    callsNum: 840,
     followers: '475K Followers',
-    category: 'Love',
+    category: 'Popular',
     avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80'
   }
 ];
