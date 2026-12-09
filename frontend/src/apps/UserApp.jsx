@@ -8,6 +8,7 @@ import {
   Crown,
   Flame,
   Gift,
+  Globe,
   Heart,
   HelpCircle,
   History,
@@ -37,7 +38,7 @@ import {
   Compass
 } from 'lucide-react';
 import { ManasuHeartEmblem, ManasuWordmark } from '../components/ManasuLogo';
-import { POPULAR_ROOMS, VIDEO_RANKS_DATA } from '../data/mockData';
+import { POPULAR_ROOMS, SUPPORTED_LANGUAGES, VIDEO_RANKS_DATA } from '../data/mockData';
 
 export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportUser }) {
   const [screen, setScreen] = useState('splash');
@@ -63,6 +64,7 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
   const [rankTab, setRankTab] = useState('Popular');
   const [historyTab, setHistoryTab] = useState('calls');
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedLanguage, setSelectedLanguage] = useState('All');
   const [toast, setToast] = useState('');
   const [showRechargeModal, setShowRechargeModal] = useState(false);
   const [blockedHostIds, setBlockedHostIds] = useState([]);
@@ -135,6 +137,7 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
   const visibleHosts = hosts.filter(
     (h) =>
       !blockedHostIds.includes(h.id) &&
+      (selectedLanguage === 'All' || h.languages.includes(selectedLanguage)) &&
       (h.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         h.languages.some((l) => l.toLowerCase().includes(searchQuery.toLowerCase())))
   );
@@ -582,7 +585,7 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
             </div>
 
             {/* Search bar */}
-            <div style={{ position: 'relative', marginBottom: 12 }}>
+            <div style={{ position: 'relative', marginBottom: 8 }}>
               <Search size={15} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: '#5C6B9C' }} />
               <input
                 value={searchQuery}
@@ -600,6 +603,139 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
                 }}
               />
             </div>
+
+            {/* Language Selection Dropdown below Search Box */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+              <div style={{ position: 'relative', flex: 1 }}>
+                <Globe size={14} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: '#0755D9', pointerEvents: 'none' }} />
+                <select
+                  value={selectedLanguage}
+                  onChange={(e) => setSelectedLanguage(e.target.value)}
+                  aria-label="Select Language"
+                  style={{
+                    width: '100%',
+                    padding: '8px 14px 8px 34px',
+                    borderRadius: 999,
+                    border: '1.5px solid rgba(255, 195, 61, 0.75)',
+                    background: 'rgba(255, 255, 255, 0.96)',
+                    color: '#071B66',
+                    fontSize: 12.5,
+                    fontWeight: 800,
+                    cursor: 'pointer'
+                  }}
+                >
+                  <option value="All">🌐 Select Language (All: Telugu, Hindi, English, Tamil, Kannada...)</option>
+                  {SUPPORTED_LANGUAGES.map((lang) => (
+                    <option key={lang} value={lang}>
+                      {lang}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {selectedLanguage !== 'All' && (
+                <button
+                  onClick={() => setSelectedLanguage('All')}
+                  style={{
+                    border: '1px solid rgba(255,255,255,0.35)',
+                    background: 'rgba(255,255,255,0.16)',
+                    color: '#FFFFFF',
+                    borderRadius: 999,
+                    padding: '7px 12px',
+                    fontSize: 11.5,
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap'
+                  }}
+                >
+                  Reset
+                </button>
+              )}
+            </div>
+
+            {/* Related Language Section (opens when a language is clicked/selected) */}
+            {selectedLanguage !== 'All' && (
+              <div
+                className="screen-animate"
+                style={{
+                  background: 'rgba(255, 255, 255, 0.14)',
+                  border: '1.5px solid rgba(255, 195, 61, 0.65)',
+                  borderRadius: 18,
+                  padding: 12,
+                  marginBottom: 14
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
+                  <div>
+                    <div style={{ fontSize: 14.5, fontWeight: 800, color: '#FFC33D' }}>
+                      {selectedLanguage} Language Section
+                    </div>
+                    <div style={{ fontSize: 11, color: '#E0EAFF' }}>
+                      {visibleHosts.length} {selectedLanguage}-speaking host{visibleHosts.length === 1 ? '' : 's'} available
+                    </div>
+                  </div>
+                  <span className="badge badge-gold">{selectedLanguage}</span>
+                </div>
+
+                {visibleHosts.length === 0 ? (
+                  <div style={{ background: 'rgba(255,255,255,0.92)', color: '#071B66', borderRadius: 12, padding: 12, fontSize: 12.5, fontWeight: 700, textAlign: 'center' }}>
+                    No hosts currently online for {selectedLanguage}.
+                  </div>
+                ) : (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    {visibleHosts.map((host) => (
+                      <div
+                        key={`lang-${host.id}`}
+                        onClick={() => {
+                          setSelectedHost(host);
+                          setScreen('hostProfile');
+                        }}
+                        style={{
+                          background: '#FFFFFF',
+                          borderRadius: 14,
+                          padding: '8px 10px',
+                          color: '#071B66',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: 8,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                          <img src={host.avatar} alt={host.name} style={{ width: 42, height: 42, borderRadius: '50%', objectFit: 'cover', border: '2px solid #0755D9' }} />
+                          <div>
+                            <div style={{ fontWeight: 800, fontSize: 13.5 }}>{host.name}</div>
+                            <div style={{ fontSize: 10.5, color: '#5C6B9C', fontWeight: 600 }}>
+                              {host.languages.join(' • ')}
+                            </div>
+                          </div>
+                        </div>
+                        <div style={{ display: 'flex', gap: 5 }}>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              startCall(host, 'audio');
+                            }}
+                            style={{ border: '1px solid #D5E0FA', background: '#F1F5FF', color: '#071B66', borderRadius: 999, padding: '6px 9px', fontSize: 10.5, fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 3 }}
+                          >
+                            <Phone size={11} /> ₹{rates.audioRatePerMin}
+                          </button>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              startCall(host, 'video');
+                            }}
+                            style={{ border: 'none', background: 'linear-gradient(135deg, #FFC33D 0%, #F59E0B 100%)', color: '#071B66', borderRadius: 999, padding: '6px 9px', fontSize: 10.5, fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 3 }}
+                          >
+                            <Video size={11} /> ₹{rates.videoRatePerMin}
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* People Online (3-column horizontal cards matching image copy 5.png) */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>

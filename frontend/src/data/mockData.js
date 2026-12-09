@@ -10,6 +10,17 @@ export const INITIAL_RATES = {
   maxWithdrawalInr: 25000
 };
 
+export const SUPPORTED_LANGUAGES = [
+  'Telugu',
+  'Hindi',
+  'English',
+  'Tamil',
+  'Kannada',
+  'Malayalam',
+  'Marathi',
+  'Bengali'
+];
+
 export const HOSTS_DATA = [
   {
     id: 'host-1',
@@ -29,7 +40,7 @@ export const HOSTS_DATA = [
   {
     id: 'host-2',
     name: 'Jenifer',
-    languages: ['English', 'Tamil'],
+    languages: ['English', 'Tamil', 'Malayalam'],
     distance: '2 km away',
     onlineStatus: 'online',
     verified: true,
@@ -44,7 +55,7 @@ export const HOSTS_DATA = [
   {
     id: 'host-3',
     name: 'Riyan',
-    languages: ['Hindi', 'English'],
+    languages: ['Hindi', 'English', 'Kannada'],
     distance: '3 km away',
     onlineStatus: 'online',
     verified: true,
@@ -59,7 +70,7 @@ export const HOSTS_DATA = [
   {
     id: 'host-4',
     name: 'Maya',
-    languages: ['Hindi', 'Marathi', 'English'],
+    languages: ['Hindi', 'Marathi', 'Bengali', 'English'],
     distance: '5 km away',
     onlineStatus: 'busy',
     verified: true,
@@ -70,6 +81,21 @@ export const HOSTS_DATA = [
     videoMinToday: 140,
     audioMinToday: 45,
     giftsTodayInr: 350
+  },
+  {
+    id: 'host-5',
+    name: 'Ananya',
+    languages: ['Kannada', 'Telugu', 'Tamil'],
+    distance: '4 km away',
+    onlineStatus: 'online',
+    verified: true,
+    agencyId: 'ag-2',
+    agencyName: 'Aura Creators Hub',
+    bio: 'Music, travel stories, and chill evening conversations.',
+    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=480&q=80',
+    videoMinToday: 72,
+    audioMinToday: 55,
+    giftsTodayInr: 150
   }
 ];
 
