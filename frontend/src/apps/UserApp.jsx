@@ -38,6 +38,7 @@ import {
   Compass
 } from 'lucide-react';
 import { ManasuHeartEmblem, ManasuWordmark } from '../components/ManasuLogo';
+import { AntiGravityFloat, InteractiveCard, ScreenReveal } from '../components/MotionPrimitives';
 import { POPULAR_ROOMS, SUPPORTED_LANGUAGES, VIDEO_RANKS_DATA } from '../data/mockData';
 
 export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportUser }) {
@@ -188,12 +189,9 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
           <div className="floating-heart" style={{ bottom: 130, left: 22, fontSize: 24, color: '#A855F7' }}>♥</div>
           <div className="floating-heart" style={{ bottom: 120, right: 26, fontSize: 26, color: '#F42BBE' }}>♥</div>
 
-          <div style={{ marginTop: 24, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <ManasuHeartEmblem size={116} />
-            <div style={{ marginTop: 10 }}>
-              <ManasuWordmark size={42} showTagline />
-            </div>
-          </div>
+          <ScreenReveal style={{ marginTop: 18, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <ManasuHeartEmblem size={196} fullCard />
+          </ScreenReveal>
 
           <div style={{ textAlign: 'center', margin: '18px 0' }}>
             <div
@@ -306,12 +304,12 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
             padding: '32px 22px 28px'
           }}
         >
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: 8 }}>
-            <ManasuHeartEmblem size={88} />
+          <ScreenReveal style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: 8 }}>
+            <ManasuHeartEmblem size={110} />
             <div style={{ marginTop: 6 }}>
               <ManasuWordmark size={34} showTagline />
             </div>
-          </div>
+          </ScreenReveal>
 
           <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 12 }}>
             <button className="btn-silver" onClick={() => setScreen('profileSetup')}>
@@ -667,9 +665,8 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
 
             <div className="screen-animate" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginBottom: 14 }}>
               {(selectedLanguage === 'All' ? visibleHosts.slice(0, 3) : visibleHosts).map((host) => (
-                <div
+                <InteractiveCard
                   key={host.id}
-                  className="manasu-card-hover"
                   onClick={() => {
                     setSelectedHost(host);
                     setScreen('hostProfile');
@@ -730,7 +727,7 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
                       <Video size={10} /> Video
                     </button>
                   </div>
-                </div>
+                </InteractiveCard>
               ))}
             </div>
 
@@ -1120,9 +1117,8 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
                 return b.viewsNum - a.viewsNum;
               })
               .map((item, idx) => (
-                <div
+                <InteractiveCard
                   key={item.name}
-                  className="manasu-card-hover"
                   onClick={() => {
                     setSelectedHost(hosts[idx % hosts.length]);
                     setScreen('hostProfile');
@@ -1150,7 +1146,7 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
                       </div>
                     </div>
                   </div>
-                </div>
+                </InteractiveCard>
               ))}
           </div>
 
