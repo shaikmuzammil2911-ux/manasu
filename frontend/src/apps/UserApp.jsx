@@ -819,7 +819,11 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
                 <Plus size={22} />
               </button>
               <button onClick={() => setScreen('history')} style={{ background: 'none', border: 'none', color: '#5C6B9C', display: 'flex', flexDirection: 'column', alignItems: 'center', fontSize: 10.5, fontWeight: 700, cursor: 'pointer', position: 'relative' }}>
-                <Heart size={19} /> Activity
+                <span style={{ position: 'relative', display: 'inline-flex' }}>
+                  <Heart size={19} />
+                  <span style={{ position: 'absolute', top: -5, right: -7, background: '#F43F5E', color: '#fff', fontSize: 9, fontWeight: 800, width: 15, height: 15, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>5</span>
+                </span>
+                Activity
               </button>
               <button onClick={() => setScreen('settings')} style={{ background: 'none', border: 'none', color: '#5C6B9C', display: 'flex', flexDirection: 'column', alignItems: 'center', fontSize: 10.5, fontWeight: 700, cursor: 'pointer' }}>
                 <User size={19} /> Profile
@@ -1119,31 +1123,33 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
                 <div
                   key={item.name}
                   className="manasu-card-hover"
+                  onClick={() => {
+                    setSelectedHost(hosts[idx % hosts.length]);
+                    setScreen('hostProfile');
+                  }}
                   style={{
                     background: 'linear-gradient(90deg, #FFFFFF 0%, #F3E8FF 100%)',
                     borderRadius: 20,
-                    padding: '10px 12px',
+                    padding: '10px 14px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    color: '#071B66'
+                    color: '#071B66',
+                    cursor: 'pointer'
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <div style={{ width: 32, height: 32, borderRadius: '50%', background: idx === 0 ? '#FFC33D' : idx === 1 ? '#CBD5E1' : '#D97706', color: '#071B66', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <div style={{ width: 34, height: 34, borderRadius: '50%', background: idx === 0 ? '#FFC33D' : idx === 1 ? '#CBD5E1' : idx === 2 ? '#D97706' : '#6B22C8', color: idx === 3 ? '#fff' : '#071B66', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                       {idx + 1}
                     </div>
-                    <img src={item.avatar} alt={item.name} style={{ width: 46, height: 46, borderRadius: '50%', objectFit: 'cover', border: '2px solid #6B22C8' }} />
+                    <img src={item.avatar} alt={item.name} style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', border: '2px solid #6B22C8', flexShrink: 0 }} />
                     <div>
-                      <div style={{ fontWeight: 800, fontSize: 14 }}>{item.name}</div>
-                      <div style={{ fontSize: 11.5, color: '#5C6B9C', fontWeight: 700 }}>
+                      <div style={{ fontWeight: 800, fontSize: 15 }}>{item.name}</div>
+                      <div style={{ fontSize: 12, color: '#5C6B9C', fontWeight: 700, marginTop: 2 }}>
                         {item.views} • {item.calls}
                       </div>
                     </div>
                   </div>
-                  <button className="btn-purple" style={{ padding: '7px 14px', fontSize: 12 }} onClick={() => startCall(hosts[idx % hosts.length], 'video')}>
-                    Join
-                  </button>
                 </div>
               ))}
           </div>
@@ -1311,32 +1317,42 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
         </div>
       )}
 
-      {/* 13. SETTINGS & SAFETY SCREEN (image copy 8.png) */}
+      {/* 13. SETTINGS & PROFILE SCREEN (image copy 8.png — framed white card on purple gradient) */}
       {screen === 'settings' && (
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '16px 16px 24px', gap: 12 }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <button
-                onClick={() => setScreen('home')}
-                style={{ width: 36, height: 36, borderRadius: '50%', background: 'rgba(255,255,255,0.16)', border: 'none', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
-              >
-                <ArrowLeft size={18} />
-              </button>
-              <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800 }}>Settings</h2>
+        <div
+          className="screen-animate"
+          style={{
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            padding: '16px 14px 20px',
+            gap: 12,
+            background: 'radial-gradient(circle at 80% 10%, rgba(168,85,247,0.45) 0%, transparent 45%), linear-gradient(155deg, #3B0CA3 0%, #6B22C8 55%, #43169E 100%)'
+          }}
+        >
+          <div style={{ background: '#FFFFFF', borderRadius: 28, padding: '18px 14px', color: '#071B66', display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 16px 40px rgba(7,27,102,0.42)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 4px 4px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <button
+                  onClick={() => setScreen('home')}
+                  style={{ width: 32, height: 32, borderRadius: '50%', background: '#F1F5FF', border: 'none', color: '#6B22C8', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                >
+                  <Settings size={18} />
+                </button>
+                <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#071B66' }}>Settings</h2>
+              </div>
+              <MoreHorizontal size={20} color="#071B66" />
             </div>
-            <Settings size={20} />
-          </div>
 
-          <div style={{ background: '#FFFFFF', borderRadius: 24, padding: 14, color: '#071B66', display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 10, borderRadius: 16, background: 'linear-gradient(135deg, #F8FAFF 0%, #EDE9FE 100%)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 12, borderRadius: 18, background: 'linear-gradient(135deg, #F8FAFF 0%, #DDD6FE 100%)' }}>
               <img
                 src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
                 alt={displayName}
-                style={{ width: 52, height: 52, borderRadius: '50%', objectFit: 'cover' }}
+                style={{ width: 54, height: 54, borderRadius: '50%', objectFit: 'cover', border: '2px solid #fff' }}
               />
               <div>
-                <div style={{ fontWeight: 800, fontSize: 16 }}>{displayName}</div>
-                <div style={{ fontSize: 12, color: '#5C6B9C' }}>{userEmail}</div>
+                <div style={{ fontWeight: 800, fontSize: 16.5 }}>{displayName}</div>
+                <div style={{ fontSize: 12, color: '#5C6B9C', fontWeight: 600 }}>{userEmail}</div>
               </div>
             </div>
 
