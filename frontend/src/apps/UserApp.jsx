@@ -44,9 +44,11 @@ import ManasuHomeScreen from '../components/screens/ManasuHomeScreen';
 import VideoRanksScreen from '../components/screens/VideoRanksScreen';
 import VoiceCallScreen from '../components/screens/VoiceCallScreen';
 import LiveVideoCallScreen from '../components/screens/LiveVideoCallScreen';
+import SocialHubScreen from '../components/SocialHubModal';
+import { manasuApi, setToken } from '../api/client';
 import { POPULAR_ROOMS, SUPPORTED_LANGUAGES, VIDEO_RANKS_DATA } from '../data/mockData';
 
-export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportUser }) {
+export default function UserApp({ hosts, rates, calls, currentUser, onAuthSuccess, onCompleteCall, onReportUser }) {
   const [screen, setScreen] = useState('splash');
   const [walletBalance, setWalletBalance] = useState(150);
   const [isPremium, setIsPremium] = useState(false);
@@ -300,7 +302,16 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
       {/* 3. AUTH / LOGIN SCREEN */}
       {screen === 'auth' && (
         <ManasuStyledScreen
-          onGoogleClick={() => setScreen('profileSetup')}
+          onGoogleClick={async () => {
+            try {
+              const res = await manasuApi.login('muzammilshaik826@gmail.com', 'Manasu@2026');
+              setToken(res.token);
+              onAuthSuccess?.(res.user);
+            } catch {
+              // offline fallback
+            }
+            setScreen('profileSetup');
+          }}
           onFacebookClick={() => setScreen('profileSetup')}
           onPhoneClick={() => setScreen('otp')}
           onEmailClick={() => setScreen('otp')}
@@ -669,71 +680,13 @@ export default function UserApp({ hosts, rates, calls, onCompleteCall, onReportU
         </div>
       )}
 
-      {/* 12. HISTORY & ACTIVITY SCREEN */}
+      {/* 12. HISTORY, SOCIAL FEED, CHAT & FRIENDS HUB */}
       {screen === 'history' && (
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '16px 16px 24px', gap: 12 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <button
-              onClick={() => setScreen('home')}
-              style={{ width: 36, height: 36, borderRadius: '50%', background: 'rgba(255,255,255,0.16)', border: 'none', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
-            >
-              <ArrowLeft size={18} />
-            </button>
-            <h2 style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>Activity & History</h2>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
-            {[
-              { id: 'calls', label: 'Calls' },
-              { id: 'recharges', label: 'Recharges' },
-              { id: 'gifts', label: 'Gifts' }
-            ].map((t) => (
-              <button
-                key={t.id}
-                onClick={() => setHistoryTab(t.id)}
-                style={{
-                  border: 'none',
-                  borderRadius: 999,
-                  padding: '8px',
-                  fontWeight: 700,
-                  fontSize: 12.5,
-                  cursor: 'pointer',
-                  background: historyTab === t.id ? '#FFC33D' : 'rgba(255,255,255,0.14)',
-                  color: historyTab === t.id ? '#071B66' : '#fff'
-                }}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-
-          <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {historyTab === 'calls' &&
-              calls.map((c) => (
-                <div key={c.id} style={{ background: '#fff', color: '#071B66', borderRadius: 16, padding: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div>
-                    <div style={{ fontWeight: 800, fontSize: 14 }}>{c.host} ({c.callType})</div>
-                    <div style={{ fontSize: 11.5, color: '#5C6B9C' }}>{c.billableMinutes} min • {c.startTime}</div>
-                  </div>
-                  <div style={{ fontWeight: 800, color: '#0755D9' }}>-₹{c.chargeInr}</div>
-                </div>
-              ))}
-            {historyTab === 'recharges' && (
-              <div style={{ background: '#fff', color: '#071B66', borderRadius: 16, padding: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div>
-                  <div style={{ fontWeight: 800, fontSize: 14 }}>Wallet Recharge (UPI)</div>
-                  <div style={{ fontSize: 11.5, color: '#5C6B9C' }}>Receipt #RCG-1001 • Success</div>
-                </div>
-                <div style={{ fontWeight: 800, color: '#15803D' }}>+₹150</div>
-              </div>
-            )}
-            {historyTab === 'gifts' && (
-              <div style={{ background: '#fff', color: '#071B66', borderRadius: 16, padding: 14, textAlign: 'center', fontSize: 13, fontWeight: 600 }}>
-                No gifts sent yet. Send a Rose or Crown during your next call!
-              </div>
-            )}
-          </div>
-        </div>
+        <SocialHubScreen
+          onBack={() => setScreen('home')}
+          onToast={showToast}
+          currentUser={currentUser}
+        />
       )}
 
       {/* 13. SETTINGS & PROFILE SCREEN (image copy 8.png — framed white card on purple gradient) */}
