@@ -13,6 +13,7 @@ import UserApp from './apps/UserApp';
 import HostApp from './apps/HostApp';
 import AgencyBdPortal from './apps/AgencyBdPortal';
 import CeoAdminDashboard from './apps/CeoAdminDashboard';
+import GlobalAnimatedBackground from './components/GlobalAnimatedBackground';
 
 export default function App() {
   const [activeProduct, setActiveProduct] = useState('user'); // user | host | agency | ceo
@@ -200,6 +201,7 @@ export default function App() {
 
   return (
     <div className="app-workspace">
+      <GlobalAnimatedBackground />
       <header className="product-switcher-bar">
         <div className="switcher-brand">
           <span style={{ color: '#F42BBE', fontSize: 16 }}>♥</span>

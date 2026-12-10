@@ -28,7 +28,7 @@ export default function VideoRanksScreen({ hosts, onBack, onSelectHost, onCreate
   });
 
   return (
-    <div className="relative flex min-h-dvh w-full flex-col justify-between overflow-x-hidden bg-[linear-gradient(180deg,#1A073E_0%,#47138A_28%,#240754_65%,#19053B_100%)] text-white">
+    <div className="page-section-transparent relative flex min-h-dvh w-full flex-col justify-between overflow-x-hidden text-white">
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_50%_12%,rgba(192,92,255,0.28),transparent_48%),radial-gradient(circle_at_84%_16%,rgba(255,196,54,0.24),transparent_32%),radial-gradient(circle_at_50%_96%,rgba(168,62,255,0.34),transparent_42%)]"

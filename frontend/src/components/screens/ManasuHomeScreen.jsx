@@ -73,7 +73,7 @@ export default function ManasuHomeScreen({
   const displayedHosts = selectedLanguage === 'All' ? hosts.slice(0, 3) : hosts;
 
   return (
-    <div className="relative flex min-h-dvh w-full flex-col justify-between overflow-x-hidden bg-[linear-gradient(120deg,#0836B8_0%,#0B4FE0_35%,#561CE6_72%,#8B21FF_100%)] text-white">
+    <div className="page-section-transparent relative flex min-h-dvh w-full flex-col justify-between overflow-x-hidden text-white">
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_20%_15%,rgba(125,220,255,0.3),transparent_38%),radial-gradient(circle_at_82%_24%,rgba(235,102,255,0.28),transparent_42%),radial-gradient(circle_at_70%_80%,rgba(148,54,255,0.32),transparent_45%)]"

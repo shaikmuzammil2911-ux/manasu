@@ -40,7 +40,7 @@ export default function VoiceCallScreen({
   const [isSpeakerOn, setIsSpeakerOn] = useState(true);
 
   return (
-    <div className="relative flex min-h-dvh w-full flex-col justify-between overflow-hidden bg-[linear-gradient(180deg,#090424_0%,#2C0B73_35%,#19064A_72%,#0C0429_100%)] text-white">
+    <div className="page-section-transparent relative flex min-h-dvh w-full flex-col justify-between overflow-hidden text-white">
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(168,62,255,0.28),transparent_50%),radial-gradient(circle_at_12%_56%,rgba(255,188,66,0.22),transparent_28%),radial-gradient(circle_at_88%_42%,rgba(255,188,66,0.22),transparent_28%)]"

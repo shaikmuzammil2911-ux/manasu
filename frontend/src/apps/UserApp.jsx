@@ -689,42 +689,41 @@ export default function UserApp({ hosts, rates, calls, currentUser, onAuthSucces
         />
       )}
 
-      {/* 13. SETTINGS & PROFILE SCREEN (image copy 8.png — framed white card on purple gradient) */}
+      {/* 13. SETTINGS & PROFILE SCREEN (image copy 8.png — neon glassmorphism over global background) */}
       {screen === 'settings' && (
         <div
-          className="screen-animate"
+          className="screen-animate page-section-transparent"
           style={{
             flex: 1,
             display: 'flex',
             flexDirection: 'column',
             padding: '16px 14px 20px',
-            gap: 12,
-            background: 'radial-gradient(circle at 80% 10%, rgba(168,85,247,0.45) 0%, transparent 45%), linear-gradient(155deg, #3B0CA3 0%, #6B22C8 55%, #43169E 100%)'
+            gap: 12
           }}
         >
-          <div style={{ background: '#FFFFFF', borderRadius: 28, padding: '18px 14px', color: '#071B66', display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 16px 40px rgba(7,27,102,0.42)' }}>
+          <div className="neon-glass-card" style={{ padding: '18px 14px', color: '#FFFFFF', display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 4px 4px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <button
                   onClick={() => setScreen('home')}
-                  style={{ width: 32, height: 32, borderRadius: '50%', background: '#F1F5FF', border: 'none', color: '#6B22C8', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                  style={{ width: 32, height: 32, borderRadius: '50%', background: 'rgba(255,255,255,0.15)', border: 'none', color: '#FFC33D', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
                 >
                   <Settings size={18} />
                 </button>
-                <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#071B66' }}>Settings</h2>
+                <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: '#FFFFFF' }}>Settings</h2>
               </div>
-              <MoreHorizontal size={20} color="#071B66" />
+              <MoreHorizontal size={20} color="#FFFFFF" />
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 12, borderRadius: 18, background: 'linear-gradient(135deg, #F8FAFF 0%, #DDD6FE 100%)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 12, borderRadius: 18, background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,105,180,0.3)' }}>
               <img
                 src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
                 alt={displayName}
-                style={{ width: 54, height: 54, borderRadius: '50%', objectFit: 'cover', border: '2px solid #fff' }}
+                style={{ width: 54, height: 54, borderRadius: '50%', objectFit: 'cover', border: '2px solid #FFC33D' }}
               />
               <div>
-                <div style={{ fontWeight: 800, fontSize: 16.5 }}>{displayName}</div>
-                <div style={{ fontSize: 12, color: '#5C6B9C', fontWeight: 600 }}>{userEmail}</div>
+                <div style={{ fontWeight: 800, fontSize: 16.5, color: '#FFFFFF' }}>{displayName}</div>
+                <div style={{ fontSize: 12, color: '#DCE6FF', fontWeight: 600 }}>{userEmail}</div>
               </div>
             </div>
 
@@ -743,15 +742,15 @@ export default function UserApp({ hosts, rates, calls, currentUser, onAuthSucces
                   onClick={() => showToast(item.msg)}
                   style={{
                     width: '100%',
-                    border: '1px solid #EEF2FF',
-                    background: '#F8FAFF',
+                    border: '1px solid rgba(255,105,180,0.28)',
+                    background: 'rgba(10, 22, 70, 0.42)',
                     borderRadius: 14,
                     padding: '11px 12px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     cursor: 'pointer',
-                    color: '#071B66',
+                    color: '#FFFFFF',
                     fontWeight: 700,
                     fontSize: 14
                   }}
@@ -762,7 +761,7 @@ export default function UserApp({ hosts, rates, calls, currentUser, onAuthSucces
                     </span>
                     {item.label}
                   </span>
-                  <ChevronRight size={17} color="#5C6B9C" />
+                  <ChevronRight size={17} color="#DCE6FF" />
                 </button>
               );
             })}

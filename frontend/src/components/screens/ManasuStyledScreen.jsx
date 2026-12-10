@@ -136,7 +136,7 @@ export default function ManasuStyledScreen({
   ];
 
   return (
-    <div className="relative min-h-dvh w-full overflow-hidden bg-[linear-gradient(115deg,#0836B8_0%,#0B4FE0_34%,#561CE6_72%,#8A21FF_100%)] text-white">
+    <div className="page-section-transparent relative min-h-dvh w-full overflow-hidden text-white">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_22%_18%,rgba(120,215,255,0.34),transparent_38%),radial-gradient(circle_at_78%_28%,rgba(232,96,255,0.32),transparent_42%),radial-gradient(circle_at_68%_78%,rgba(148,54,255,0.36),transparent_45%)]"

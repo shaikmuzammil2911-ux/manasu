@@ -27,8 +27,8 @@ body,
   padding: 0;
   min-height: 100dvh;
   font-family: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: #040F3D;
-  color: var(--text-dark);
+  background: transparent;
+  color: #FFFFFF;
 }
 
 button,
@@ -38,12 +38,27 @@ textarea {
   font-family: inherit;
 }
 
+/* Transparent wrapper for all pages and sections */
+.page-section-transparent {
+  background: transparent !important;
+}
+
+/* Neon Glassmorphism Card for login boxes, forms, and content containers */
+.neon-glass-card {
+  background: rgba(10, 22, 70, 0.38);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 105, 180, 0.35);
+  box-shadow: 0 8px 32px rgba(0, 15, 60, 0.45), inset 0 0 15px rgba(0, 210, 255, 0.15);
+  border-radius: 20px;
+}
+
 /* App Shell */
 .app-workspace {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: radial-gradient(circle at top left, #0a3494 0%, #051245 55%, #1d094b 100%);
+  background: transparent;
 }
 
 /* Top Product Switcher Bar */
@@ -120,8 +135,8 @@ textarea {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(155deg, #0755D9 0%, #0A2EA8 48%, #6B22C8 100%);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.18);
+  background: transparent;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 105, 180, 0.25);
 }
 
 @media (max-width: 640px) {
@@ -136,7 +151,7 @@ textarea {
   }
 }
 
-/* Manasu Cosmic Gradient Background with subtle glow */
+/* Transparent cosmic wrapper letting GlobalAnimatedBackground shine through */
 .manasu-bg {
   position: relative;
   flex: 1;
@@ -144,10 +159,7 @@ textarea {
   flex-direction: column;
   overflow-y: auto;
   overflow-x: hidden;
-  background:
-    radial-gradient(circle at 20% 18%, rgba(56, 189, 248, 0.35) 0%, transparent 45%),
-    radial-gradient(circle at 85% 75%, rgba(244, 43, 190, 0.42) 0%, transparent 50%),
-    linear-gradient(155deg, #0755D9 0%, #0930A8 48%, #6B22C8 100%);
+  background: transparent;
   color: #FFFFFF;
 }
 

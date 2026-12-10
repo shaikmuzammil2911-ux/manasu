@@ -88,7 +88,7 @@ export default function SocialHubScreen({ onBack, onToast, currentUser }) {
   };
 
   return (
-    <div className="flex min-h-dvh w-full flex-col bg-[linear-gradient(155deg,#0755D9_0%,#0930A8_48%,#6B22C8_100%)] p-4 text-white">
+    <div className="page-section-transparent flex min-h-dvh w-full flex-col p-4 text-white">
       <div className="mb-3 flex items-center justify-between">
         <button
           type="button"
